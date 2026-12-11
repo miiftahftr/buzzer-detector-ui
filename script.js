@@ -1,5 +1,5 @@
 // GANTI URL INI dengan alamat Hugging Face Space Anda (tanpa garis miring di akhir)
-const API_BASE_URL = "https://NAMAUSER-NAMASPACE.hf.space";
+const API_BASE_URL = "https://buzzer-detector-api-production.up.railway.app";
 
 const PRESETS = {
   buzzer_ekstrem: {
