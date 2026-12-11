@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
   <title>Demo Deteksi Akun Buzzer - Hybrid Stacking Ensemble</title>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("buzzer-theme");
+      document.documentElement.dataset.theme =
+        savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -14,9 +24,25 @@
     <header class="hero-header">
       <div class="hero-top">
         <span class="badge">Purwarupa Skripsi • Hybrid Stacking Ensemble 2-Level</span>
-        <div id="api-status" class="status-pill status-checking">
-          <span class="dot"></span>
-          <span id="api-status-text">Memeriksa Koneksi Model...</span>
+        <div class="header-controls">
+          <div id="api-status" class="status-pill status-checking" role="status" aria-live="polite">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="api-status-text">Memeriksa Koneksi Model...</span>
+          </div>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti tema tampilan"
+            aria-pressed="false" title="Ganti tema tampilan">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <span class="theme-label-light">Terang</span>
+            <span class="theme-label-dark">Gelap</span>
+          </button>
         </div>
       </div>
       <h1>Klasifikasi Akun Buzzer Media Sosial Menggunakan Hybrid Stacking Ensemble Learning</h1>
@@ -25,29 +51,59 @@
       </p>
     </header>
 
-    <!-- Ringkasan Arsitektur & Metrik -->
-    <section class="metrics-strip">
-      <div class="metric-card">
-        <span class="metric-label">Dimensi Fitur Hybrid</span>
-        <span class="metric-value">5.005 Fitur</span>
-        <span class="metric-sub">5 Perilaku + 5.000 TF-IDF</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-label">Akurasi Uji Murni</span>
-        <span class="metric-value">97,22%</span>
-        <span class="metric-sub">0% Account Overlap</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-label">ROC-AUC Score</span>
-        <span class="metric-value">0,9913</span>
-        <span class="metric-sub">Daya Pisah Probabilistik</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-label">PR-AUC Score</span>
-        <span class="metric-value">0,9477</span>
-        <span class="metric-sub">Imbalanced Test Set</span>
-      </div>
-    </section>
+    <!-- Layout Dua Kolom: Sidebar Arsitektur & Metrik + Workspace Utama -->
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="Arsitektur model dan metrik evaluasi">
+        <section class="card sidebar-card">
+          <h2 class="sidebar-title">Arsitektur Model</h2>
+          <p class="sidebar-desc">Alur klasifikasi Hybrid Stacking Ensemble dua level.</p>
+          <ol class="arch-flow">
+            <li class="arch-step">
+              <span class="arch-step-label">Input Fitur</span>
+              <span class="arch-step-title">5.005 Hybrid Features</span>
+              <span class="arch-step-sub">5 rasio perilaku + 5.000 TF-IDF</span>
+            </li>
+            <li class="arch-step">
+              <span class="arch-step-label">Level-0 Base Learners</span>
+              <span class="arch-step-title">LR • RF • XGBoost</span>
+              <span class="arch-chips" aria-label="Logistic Regression, Random Forest, dan XGBoost">
+                <span>Logistic Regression</span>
+                <span>Random Forest</span>
+                <span>XGBoost</span>
+              </span>
+            </li>
+            <li class="arch-step arch-step-final">
+              <span class="arch-step-label">Level-1 Meta-Learner</span>
+              <span class="arch-step-title">Logistic Regression</span>
+              <span class="arch-step-sub">Menggabungkan probabilitas Level-0 menjadi keputusan akhir</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="card sidebar-card" aria-label="Metrik evaluasi">
+          <h2 class="sidebar-title">Metrik Evaluasi</h2>
+          <p class="sidebar-desc">Hasil uji murni dengan 0% account overlap.</p>
+          <div class="sidebar-metrics">
+            <div class="metric-card">
+              <span class="metric-label">Accuracy</span>
+              <span class="metric-value">97,22%</span>
+              <span class="metric-sub">0% Account Overlap</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">ROC-AUC</span>
+              <span class="metric-value">0,9913</span>
+              <span class="metric-sub">Daya Pisah Probabilistik</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">PR-AUC</span>
+              <span class="metric-value">0,9477</span>
+              <span class="metric-sub">Imbalanced Test Set</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
 
     <!-- Preset Tombol Uji Cepat -->
     <section class="card">
@@ -65,10 +121,14 @@
         <button type="button" class="btn btn-outline" onclick="applyPreset('organik_normal')">
           Preset 3: Akun Organik Normal
         </button>
+        <button type="button" class="btn btn-outline btn-random" onclick="applyRandomSample()">
+          Isi Sampel Acak (Random)
+        </button>
         <button type="button" class="btn btn-ghost" onclick="resetForm()">
           Reset Form
         </button>
       </div>
+      <p id="random-sample-caption" class="random-sample-caption hidden" role="status" aria-live="polite"></p>
     </section>
 
     <!-- Form Input -->
@@ -111,6 +171,20 @@
         <div class="checkbox-row">
           <input type="checkbox" id="verified" />
           <label for="verified">verified (Akun Terverifikasi)</label>
+          <span class="tooltip-trigger">
+            <button type="button" class="info-icon" aria-label="Informasi tentang fitur verified"
+              aria-describedby="verified-tooltip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5" />
+                <path d="M12 8h.01" />
+              </svg>
+            </button>
+            <span class="tooltip" id="verified-tooltip" role="tooltip">Catatan: Pada sampel latih Cresci-2017,
+              fitur ini memiliki varians nol (0.0) sehingga model otomatis memberi bobot nol dan memfokuskan
+              keputusan pada 4 rasio perilaku dinamis serta teks TF-IDF.</span>
+          </span>
         </div>
       </div>
 
@@ -122,7 +196,7 @@
     </form>
 
     <!-- Hasil Klasifikasi -->
-    <section id="result-section" class="card hidden">
+    <section id="result-section" class="card hidden" aria-live="polite">
       <h2>Hasil Klasifikasi Meta-Learner (Level 1)</h2>
       <div id="result-banner" class="result-banner">
         <h3 id="result-title"></h3>
@@ -176,6 +250,8 @@
         <code id="cleaned-text-output"></code>
       </div>
     </section>
+      </main>
+    </div>
   </div>
 
   <script src="script.js"></script>
