@@ -1,0 +1,8 @@
+# Konfigurasi IDE & sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Folder metadata Vercel CLI (jika deploy lewat terminal)
+.vercel/
