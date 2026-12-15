@@ -82,17 +82,6 @@ const RANDOM_POOL = [
     verified: false,
   },
   {
-    label: "Bot Harga Kripto Otomatis",
-    text: "BTC/USD 67,240 up 0.8% | ETH/USD 3,512 up 1.2% | Market update every hour. Not financial advice. Dashboard: link in bio",
-    followers_count: 1240,
-    friends_count: 890,
-    statuses_count: 95200,
-    account_age_days: 720,
-    favourites_count: 310,
-    listed_count: 18,
-    verified: false,
-  },
-  {
     label: "Pengguna Organik Sehari-hari",
     text: "Morning coffee and a long walk before work. Finally finished that novel I have been reading all month, highly recommend it.",
     followers_count: 348,
